@@ -1,125 +1,150 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ممد | برنامه‌نویس ربات تلگرام</title>
-<meta name="description" content="ممد، برنامه‌نویس ربات تلگرام با پایتون و توسعه‌دهنده وب. خدمات مجازی تلگرام: پرمیوم، استارز، ارز دیجیتال و اشتراک‌ها.">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<title>Mmd | Python Telegram Bot Developer</title>
+<meta name="description" content="Mmd - Python Telegram bot developer and web developer. Telegram digital services: Premium, Stars, crypto and subscriptions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0f17;--bg2:#111827;--card:#151c2c;--line:#232c40;
-  --text:#e6eaf2;--muted:#94a0b8;--accent:#2aabee;--accent2:#7c5cff;
+  --bg:#0b0f17;--bg2:#0f1521;--card:#141b2a;--line:#222b3f;
+  --text:#e6eaf2;--muted:#8d99b2;--accent:#2aabee;--accent2:#7c5cff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 a{color:inherit;text-decoration:none}
+svg{display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 nav{position:sticky;top:0;z-index:10;background:rgba(11,15,23,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;font-size:1.2rem}
+.logo{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:1.1rem}
 .logo span{color:var(--accent)}
-nav ul{display:flex;gap:24px;list-style:none;font-size:.95rem;color:var(--muted)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.93rem;color:var(--muted)}
 nav ul a:hover{color:var(--text)}
-.hero{padding:110px 0 90px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40% -20% auto auto;width:620px;height:620px;
-  background:radial-gradient(circle,rgba(42,171,238,.25),transparent 65%);pointer-events:none}
-.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.85rem;margin-bottom:22px}
-.badge b{color:#3ddc84}
-h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.35;font-weight:900}
+.hero{padding:120px 0 100px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:-30%;right:-15%;width:640px;height:640px;
+  background:radial-gradient(circle,rgba(42,171,238,.22),transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.85rem;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+h1{font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.12;font-weight:900;letter-spacing:-.03em}
 h1 .g{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);font-size:1.15rem;max-width:620px;margin:18px 0 34px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:600px;margin:22px 0 36px}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{padding:12px 24px;border-radius:12px;font-weight:700;transition:.2s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:12px;font-weight:600;transition:.2s}
+.btn svg{width:18px;height:18px}
 .btn.p{background:var(--accent);color:#04121c}
 .btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(42,171,238,.35)}
 .btn.s{border:1px solid var(--line)}
 .btn.s:hover{border-color:var(--accent)}
-section{padding:80px 0}
-.st{font-size:1.8rem;font-weight:800;margin-bottom:10px}
-.ss{color:var(--muted);margin-bottom:40px}
+section{padding:90px 0}
+.kicker{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:.85rem;margin-bottom:8px}
+.st{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.ss{color:var(--muted);margin-bottom:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
 .card:hover{border-color:var(--accent);transform:translateY(-4px)}
-.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;
-  background:linear-gradient(135deg,rgba(42,171,238,.18),rgba(124,92,255,.18));margin-bottom:16px}
-.card h3{font-size:1.1rem;margin-bottom:6px}
+.ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--accent);
+  background:linear-gradient(135deg,rgba(42,171,238,.15),rgba(124,92,255,.15));margin-bottom:18px}
+.ic svg{width:24px;height:24px}
+.card h3{font-size:1.08rem;margin-bottom:6px}
 .card p{color:var(--muted);font-size:.95rem}
-.skills{display:flex;flex-wrap:wrap;gap:12px}
-.chip{padding:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600;direction:ltr}
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.skill{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:600;transition:.2s}
+.skill:hover{border-color:var(--accent)}
+.skill img{width:28px;height:28px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
 .about p{color:var(--muted);margin-bottom:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
-.stat b{display:block;font-size:1.6rem;color:var(--accent)}
-.stat span{color:var(--muted);font-size:.9rem}
-.cta{background:linear-gradient(135deg,#12324a,#231a4d);border:1px solid var(--line);border-radius:24px;padding:50px;text-align:center}
-.cta p{color:#c9d3e6;margin:10px 0 28px}
+.code{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;font-family:"JetBrains Mono",monospace;font-size:.9rem;line-height:1.9;overflow-x:auto}
+.k{color:#c792ea}.s{color:#c3e88d}.f{color:#82aaff}.c{color:#5c6b88}
+.cta{background:linear-gradient(135deg,#12324a,#231a4d);border:1px solid var(--line);border-radius:24px;padding:56px;text-align:center}
+.cta p{color:#c9d3e6;margin:10px 0 30px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
-.en{direction:ltr;display:block;color:var(--muted);font-size:.95rem;margin-top:6px}
-@media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}.cta{padding:34px 22px}}
+@media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}.cta{padding:36px 22px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <div class="logo">Mmd<span>.</span>dev</div>
-  <ul><li><a href="#about">درباره من</a></li><li><a href="#skills">مهارت‌ها</a></li><li><a href="#services">خدمات</a></li><li><a href="#contact">ارتباط</a></li></ul>
+  <div class="logo">mmd<span>.</span>dev</div>
+  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <div class="badge"><b>●</b> آماده‌ی همکاری و پروژه‌ی جدید</div>
-  <h1>سلام، من <span class="g">ممد</span> هستم<br>برنامه‌نویس ربات تلگرام</h1>
-  <p class="lead">ربات‌های تلگرامی سریع، امن و کاربردی با پایتون می‌سازم، صفحه‌های وب تمیز طراحی می‌کنم و یک شاپ خدمات مجازی تلگرام را اداره می‌کنم.
-    <span class="en">Python Telegram bot developer · Web developer · Telegram digital services</span></p>
-  <div class="btns"><a class="btn p" href="#services">خدمات من</a><a class="btn s" href="https://github.com/Mmdva080" target="_blank" rel="noopener">گیت‌هاب</a></div>
+  <div class="badge"><span class="dot"></span>Available for new projects</div>
+  <h1>Hi, I'm <span class="g">Mmd</span>.<br>I build Telegram bots.</h1>
+  <p class="lead">Python developer crafting fast, secure and reliable Telegram bots, building clean web pages, and running a Telegram digital services shop.</p>
+  <div class="btns">
+    <a class="btn p" href="#services">View services
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a class="btn s" href="https://github.com/Mmdva080" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+  </div>
 </div></header>
 
 <section id="about"><div class="wrap about">
   <div>
-    <h2 class="st">درباره من</h2>
-    <p>تخصص اصلی من ساخت ربات‌های تلگرام با Python است؛ از ربات‌های فروشگاهی و پرداخت گرفته تا ربات‌های مدیریت گروه و اتوماسیون.</p>
-    <p>کنار برنامه‌نویسی، با HTML، CSS و JavaScript صفحه‌های وب و لندینگ‌پیج می‌سازم و یک شاپ خدمات مجازی تلگرام دارم که خدماتش را با سرعت و پشتیبانی واقعی ارائه می‌دهد.</p>
+    <div class="kicker">// about</div>
+    <h2 class="st">About me</h2>
+    <p>My main focus is building Telegram bots with Python, from shop and payment bots to group management and automation tools.</p>
+    <p>Alongside that, I build responsive web pages and landing pages with HTML, CSS and JavaScript, and I run a Telegram digital services shop known for fast delivery and real support.</p>
   </div>
-  <div class="stats">
-    <div class="stat"><b>Python</b><span>زبان اصلی</span></div>
-    <div class="stat"><b>Bot API</b><span>ربات تلگرام</span></div>
-    <div class="stat"><b>Web</b><span>HTML · CSS · JS</span></div>
-    <div class="stat"><b>Shop</b><span>خدمات مجازی</span></div>
+  <div class="code">
+<span class="k">class</span> <span class="f">Developer</span>:<br>
+&nbsp;&nbsp;name = <span class="s">"Mmd"</span><br>
+&nbsp;&nbsp;role = <span class="s">"Telegram Bot Developer"</span><br>
+&nbsp;&nbsp;stack = [<span class="s">"Python"</span>, <span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>]<br>
+&nbsp;&nbsp;open_to_work = <span class="k">True</span><br><br>
+<span class="c"># let's build something</span>
   </div>
 </div></section>
 
 <section id="skills" style="background:var(--bg2)"><div class="wrap">
-  <h2 class="st">مهارت‌ها</h2>
-  <p class="ss">ابزارهایی که هر روز با آن‌ها کار می‌کنم</p>
+  <div class="kicker">// stack</div>
+  <h2 class="st">Skills</h2>
+  <p class="ss">Tools I work with every day</p>
   <div class="skills">
-    <div class="chip">🐍 Python</div><div class="chip">🤖 Telegram Bot API</div><div class="chip">⚡ aiogram / python-telegram-bot</div>
-    <div class="chip">🌐 HTML5</div><div class="chip">🎨 CSS3</div><div class="chip">✨ JavaScript</div><div class="chip">🔧 Git & GitHub</div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">Python</div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram" style="filter:invert(56%) sepia(80%) saturate(2000%) hue-rotate(170deg)">Bot API</div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">HTML5</div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">CSS3</div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">JavaScript</div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">Git</div>
   </div>
 </div></section>
 
 <section id="services"><div class="wrap">
-  <h2 class="st">خدمات</h2>
-  <p class="ss">برنامه‌نویسی و خدمات مجازی تلگرام</p>
+  <div class="kicker">// services</div>
+  <h2 class="st">Services</h2>
+  <p class="ss">Development and Telegram digital services</p>
   <div class="grid">
-    <div class="card"><div class="ic">🤖</div><h3>ساخت ربات تلگرام</h3><p>ربات فروشگاهی، پرداخت، مدیریت گروه و کانال، و هر ایده‌ی اختصاصی با پایتون.</p></div>
-    <div class="card"><div class="ic">🌐</div><h3>طراحی صفحه وب</h3><p>لندینگ‌پیج و سایت معرفی ریسپانسیو و سریع با HTML، CSS و JS.</p></div>
-    <div class="card"><div class="ic">⭐</div><h3>تلگرام پرمیوم و استارز</h3><p>خرید و فعال‌سازی تلگرام پرمیوم و استارز تلگرام، سریع و مطمئن.</p></div>
-    <div class="card"><div class="ic">💎</div><h3>ارز دیجیتال</h3><p>تهیه‌ی انواع ارز دیجیتال با پشتیبانی و راهنمایی.</p></div>
-    <div class="card"><div class="ic">💳</div><h3>اشتراک‌ها و ویزا کارت</h3><p>خرید انواع اشتراک سرویس‌های خارجی با ویزا کارت.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg></div>
+      <h3>Telegram Bot Development</h3><p>Shop bots, payments, group and channel management, and custom ideas built with Python.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+      <h3>Web Development</h3><p>Fast, responsive landing pages and portfolio sites with HTML, CSS and JavaScript.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+      <h3>Telegram Premium & Stars</h3><p>Quick and reliable Telegram Premium activation and Telegram Stars.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 8h4.5a2 2 0 0 1 0 4H9zm0 4h5a2 2 0 0 1 0 4H9zM9 8v8M11 6v2M11 16v2"/></svg></div>
+      <h3>Cryptocurrency</h3><p>Various cryptocurrencies with guidance and support.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <h3>Subscriptions via Visa</h3><p>International service subscriptions paid with Visa cards.</p></div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <div class="cta">
-    <h2 class="st">پروژه یا سفارشی داری؟</h2>
-    <p>برای ساخت ربات، طراحی سایت یا خدمات تلگرام، در ارتباط باش.</p>
-    <div class="btns" style="justify-content:center"><a class="btn p" href="https://github.com/Mmdva080" target="_blank" rel="noopener">گیت‌هاب من</a></div>
+    <h2 class="st">Have a project in mind?</h2>
+    <p>Need a bot, a website or Telegram services? Let's talk.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn p" href="https://github.com/Mmdva080" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+    </div>
   </div>
 </div></section>
 
-<footer>© <span id="y"></span> Mmd · ساخته‌شده با HTML, CSS & JS</footer>
+<footer>&copy; <span id="y"></span> Mmd. Built with HTML, CSS &amp; JavaScript.</footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
 </html>

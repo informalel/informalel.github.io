@@ -1,17 +1,17 @@
 # Mmdva080.github.io
 
-Personal website of **Mmd** — Python Telegram bot developer and web developer.
+Personal website of **Mmd**, Python Telegram bot developer and web developer.
 
-🌐 **Live:** https://mmdva080.github.io
+**Live:** https://mmdva080.github.io
 
 ## About
-A single-page, responsive, Persian (RTL) portfolio that introduces me, my skills and my Telegram digital services shop.
+A single-page, responsive portfolio that introduces me, my skills and my Telegram digital services shop.
 
 ## Built with
 - HTML5
 - CSS3 (no frameworks)
 - Vanilla JavaScript
-- [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font
+- Inline SVG icons, Devicon logos, Inter and JetBrains Mono fonts
 - Hosted on GitHub Pages
 
 ## Run locally
