@@ -1,8 +1,8 @@
-# Mmdva080.github.io
+# informalel.github.io
 
 Personal website of **Mmd**, Python Telegram bot developer and web developer.
 
-**Live:** https://mmdva080.github.io
+**Live:** https://informalel.github.io
 
 ## About
 A single-page, responsive portfolio that introduces me, my skills and my Telegram digital services shop.
@@ -16,7 +16,7 @@ A single-page, responsive portfolio that introduces me, my skills and my Telegra
 
 ## Run locally
 ```bash
-git clone https://github.com/Mmdva080/Mmdva080.github.io.git
-cd Mmdva080.github.io
+git clone https://github.com/informalel/informalel.github.io.git
+cd informalel.github.io
 # open index.html in your browser
 ```
